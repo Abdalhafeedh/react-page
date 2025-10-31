@@ -1,0 +1,77 @@
+/*
+  Minimal, responsive CSS with light/dark theme support.
+  Uses CSS variables so components can adapt easily.
+*/
+
+:root {
+  --bg: #0b1020;
+  --panel: #11162a;
+  --text: #e7eaf6;
+  --muted: #9aa3b2;
+  --primary: #0ea5e9;
+  --border: #1e293b;
+}
+
+/* Light theme overrides */
+[data-theme='light'] {
+  --bg: #f8fafc;
+  --panel: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0ea5e9;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+  transition: background .2s ease, color .2s ease;
+}
+
+.container { max-width: 960px; margin: 0 auto; padding: 1rem; }
+
+.app { display: flex; min-height: 100%; flex-direction: column; }
+main.container { flex: 1 0 auto; width: 100%; }
+
+.navbar { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--border); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+.brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .2px; }
+
+.nav-links { display: flex; gap: .75rem; align-items: center; }
+.nav-link { color: var(--muted); text-decoration: none; padding: .5rem .25rem; border-radius: .375rem; }
+.nav-link:hover { color: var(--text); }
+.nav-link.active { color: var(--text); background: transparent; border-bottom: 2px solid var(--primary); }
+
+.menu-toggle { display: none; background: transparent; border: 1px solid var(--border); color: var(--text); border-radius: .375rem; padding: .4rem .6rem; }
+
+.footer { border-top: 1px solid var(--border); background: var(--panel); }
+.footer p { color: var(--muted); text-align: center; margin: 0; padding: 1rem 0; font-size: .9rem; }
+
+h1 { margin: 0 0 .5rem; font-size: 2rem; }
+p { color: var(--muted); line-height: 1.6; }
+
+.card { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
+
+.btn { cursor: pointer; background: var(--primary); color: white; border: none; border-radius: .5rem; padding: .6rem .9rem; font-weight: 600; }
+.btn:hover { filter: brightness(1.05); }
+.btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn.small { padding: .4rem .6rem; font-weight: 600; }
+
+.form { background: var(--panel); border: 1px solid var(--border); padding: 1rem; border-radius: .75rem; }
+.field-row { display: grid; grid-template-columns: 120px 1fr; gap: .75rem; align-items: center; margin: .75rem 0; }
+.field-row label { color: var(--muted); }
+input, textarea { width: 100%; padding: .6rem .7rem; color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: .5rem; }
+input::placeholder { color: #94a3b8; }
+.success { color: #22c55e; font-weight: 600; }
+
+/* Mobile nav */
+@media (max-width: 720px) {
+  .menu-toggle { display: inline-block; }
+  .nav-links { display: none; position: absolute; right: 1rem; top: calc(100% + .5rem); background: var(--panel); border: 1px solid var(--border); border-radius: .5rem; padding: .5rem; flex-direction: column; min-width: 180px; }
+  .nav-links.open { display: flex; }
+}
+
